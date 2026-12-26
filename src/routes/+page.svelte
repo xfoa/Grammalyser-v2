@@ -59,7 +59,6 @@
   .brand-mark { width: 1.8rem; fill: none; stroke: var(--teal); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
   .brand-dot { color: var(--teal); }
   .header-note { display: flex; align-items: center; gap: 0.4rem; margin-right: auto; color: var(--ink-faint); font-size: 0.78rem; }
-  .header-note > span { width: 0.35rem; height: 0.35rem; border-radius: 50%; background: var(--teal-soft); }
   main { display: flex; flex: 1; flex-direction: column; min-height: 0; }
   .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.9rem; border-top: 1px solid var(--line); color: var(--ink-faint); font-size: 0.72rem; }
   .footer-local { display: flex; align-items: center; gap: 0.3rem; }

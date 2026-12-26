@@ -17,7 +17,7 @@ test('default analysis uses an inline sentence selector with keyboard focus mana
   const selector = page.getByRole('combobox', { name: 'Choose a sentence' });
   await expect(selector).toBeFocused();
   await expect(page.getByRole('button', { name: 'Minulla. Explore this word.' })).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'Read between the words' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Select a word to explore' })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(selector).toHaveCount(0);
   await expect(change).toBeFocused();
@@ -29,7 +29,29 @@ test('default analysis uses an inline sentence selector with keyboard focus mana
   await expect(change).toBeFocused();
 });
 
-test('sentence white space deselects without affecting panel interactions', async ({ page }) => {
+test('selection does not move the sentence or lower panel and hides the instructions', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'mobile', 'Desktop composition assertion');
+  const position = async () => page.evaluate(() => ({
+    sentence: document.querySelector('.sentence-words')!.getBoundingClientRect().y,
+    lower: document.querySelector('.lower-zone')!.getBoundingClientRect().y,
+    upperHeight: document.querySelector('.upper-zone')!.getBoundingClientRect().height
+  }));
+  const initial = await position();
+  await expect(page.getByRole('heading', { name: 'Select a word to explore' })).toBeVisible();
+  await expect(page.locator('#word-instruction')).toBeVisible();
+  await page.getByRole('button', { name: 'Minulla. Explore this word.' }).click();
+  await expect(page.getByRole('heading', { name: 'Select a word to explore' })).toHaveCount(0);
+  await expect(page.locator('#word-instruction')).toHaveCount(0);
+  expect(await position()).toEqual(initial);
+  await page.getByRole('button', { name: 'kissaa.. Explore this word.' }).click();
+  expect(await position()).toEqual(initial);
+  await page.getByRole('button', { name: 'Clear word selection' }).click();
+  expect(await position()).toEqual(initial);
+  await expect(page.getByRole('heading', { name: 'Select a word to explore' })).toBeVisible();
+  await expect(page.locator('#word-instruction')).toBeVisible();
+});
+
+test('only the clear selection button dismisses the current explanation', async ({ page }) => {
   const word = page.getByRole('button', { name: 'kaksi. Explore this word.' });
   await word.click();
   await expect(word).toHaveAttribute('aria-pressed', 'true');
@@ -37,31 +59,38 @@ test('sentence white space deselects without affecting panel interactions', asyn
   await page.locator('.primary .detail-block p').first().click();
   await expect(word).toHaveAttribute('aria-pressed', 'true');
   await page.locator('.sentence-stage').click({ position: { x: 10, y: 10 } });
+  await expect(word).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#quick-gloss')).toBeVisible();
+  const clear = page.getByRole('button', { name: 'Clear word selection' });
+  await expect(page.locator('.sentence-toolbar .clear-selection')).toBeVisible();
+  await expect(page.locator('#quick-gloss .clear-selection')).toHaveCount(0);
+  await clear.click();
   await expect(word).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#quick-gloss')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Word detail' })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Beyond the word' })).toHaveCount(0);
 });
 
-test('change sentence is a prominent control beside the sentence', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name === 'mobile', 'Desktop composition assertion');
+test('change sentence is a pencil button beside the final word', async ({ page }) => {
   const button = page.getByRole('button', { name: 'Change sentence' });
-  const sentence = page.locator('.sentence-words');
+  await expect(button).toHaveAttribute('title', 'Change sentence');
+  await expect(button.locator('svg')).toBeVisible();
+  expect(await button.evaluate((element) => element.childNodes.length)).toBe(1);
   const buttonBox = await button.boundingBox();
-  const sentenceBox = await sentence.boundingBox();
+  const finalWordBox = await page.locator('.word-unit').last().boundingBox();
   expect(buttonBox).not.toBeNull();
-  expect(sentenceBox).not.toBeNull();
-  expect(buttonBox!.x).toBeGreaterThanOrEqual(sentenceBox!.x + sentenceBox!.width);
-  expect(buttonBox!.y).toBeLessThan(sentenceBox!.y + sentenceBox!.height);
-  expect(buttonBox!.y + buttonBox!.height).toBeGreaterThan(sentenceBox!.y);
+  expect(finalWordBox).not.toBeNull();
+  expect(buttonBox!.x).toBeGreaterThanOrEqual(finalWordBox!.x + finalWordBox!.width);
+  expect(buttonBox!.y).toBeLessThan(finalWordBox!.y + finalWordBox!.height);
+  expect(buttonBox!.y + buttonBox!.height).toBeGreaterThan(finalWordBox!.y);
   const style = await button.evaluate((element) => ({
     background: getComputedStyle(element).backgroundColor,
     border: getComputedStyle(element).borderStyle,
-    weight: Number(getComputedStyle(element).fontWeight)
+    radius: getComputedStyle(element).borderRadius
   }));
   expect(style.background).not.toBe('rgba(0, 0, 0, 0)');
   expect(style.border).toBe('solid');
-  expect(style.weight).toBeGreaterThanOrEqual(600);
+  expect(style.radius).toBe('50%');
 });
 
 test('selected-word gloss is stable and only disappears during sentence selection', async ({ page }, testInfo) => {
@@ -141,14 +170,12 @@ test('larger interface typography preserves the main sentence size', async ({ pa
   const sizes = await page.evaluate(() => ({
     sentence: parseFloat(getComputedStyle(document.querySelector('.word-button')!).fontSize),
     level: parseFloat(getComputedStyle(document.querySelector('.level-label')!).fontSize),
-    change: parseFloat(getComputedStyle(document.querySelector('.change-button')!).fontSize),
     panel: parseFloat(getComputedStyle(document.querySelector('.detail-block p')!).fontSize),
     gloss: parseFloat(getComputedStyle(document.querySelector('.quick-gloss strong')!).fontSize)
   }));
   expect(sizes.sentence).toBeGreaterThanOrEqual(26.4);
   expect(sizes.sentence).toBeLessThanOrEqual(42.4);
   expect(sizes.level).toBeGreaterThanOrEqual(12.8);
-  expect(sizes.change).toBeGreaterThanOrEqual(12.4);
   expect(sizes.panel).toBeGreaterThanOrEqual(13.4);
   expect(sizes.gloss).toBeGreaterThanOrEqual(14.4);
 });
