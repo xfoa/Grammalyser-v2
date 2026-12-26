@@ -56,8 +56,6 @@
       <SecondaryDetail {sentence} index={selected} {level} />
     {:else}
       <div class="empty-panel upper-empty">
-        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 5h18v13H12l-5 5v-5H5V5Z" /><path d="M9 10h10m-10 4h6" /></svg>
-        <div><strong>A little context goes a long way.</strong><span>Select a word to reveal idioms, related examples, and corrections.</span></div>
       </div>
     {/if}
   </div>
@@ -128,9 +126,7 @@
       <PrimaryDetail {sentence} index={selected} {level} />
     {:else}
       <div class="empty-panel lower-empty">
-        <span class="empty-word" aria-hidden="true">sana</span>
-        <div><strong>One word. A clearer picture.</strong><span>Meaning, grammatical form, and spoken Finnish will appear here.</span></div>
-        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4v15m-5-5 5 5 5-5M7 23h14" /></svg>
+
       </div>
     {/if}
   </div>

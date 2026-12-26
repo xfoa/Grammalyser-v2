@@ -37,7 +37,7 @@
       <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><path d="M12 8H7v18h5m10-18h5v18h-5" /><path d="M21 11c-7-5-13 7-5 11 3 1 5-1 5-4h-6" /></svg>
       <span>grammalyser<span class="brand-dot">.</span></span>
     </div>
-    <div class="header-note"><span></span> Finnish for English speakers</div>
+    <div class="header-note"></div>
     <LevelControl {level} onchange={setLevel} />
   </header>
 
