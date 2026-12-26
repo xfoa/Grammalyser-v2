@@ -5,10 +5,25 @@ The initial collection contains eleven hand-authored examples for English-speaki
 
 ## Run
 
+From this directory:
+
 ```sh
 npm install
 npm run dev
 ```
+
+## Deploy
+
+The mockup uses Cloudflare Workers Static Assets.
+Authenticate Wrangler, then build and deploy:
+
+```sh
+npx wrangler login
+npm run deploy
+```
+
+Wrangler prints the `workers.dev` URL after deployment.
+The URL is public, with no access restrictions.
 
 ## Verify
 
