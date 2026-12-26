@@ -202,6 +202,21 @@ test('idiom brackets follow selection and coexist with grammar relationships', a
   await expect(page.getByRole('heading', { name: 'Phrase meaning' })).toHaveCount(0);
 });
 
+test('spoken Finnish input shows its standard equivalent and word correspondences', async ({ page }) => {
+  await chooseSentence(page, 'spoken-shopping');
+  await expect(page.locator('.sentence-words')).toHaveText('Mä meen kauppaan.');
+  await expect(page.locator('.standard-finnish')).toContainText('Standard Finnish');
+  await expect(page.locator('.standard-finnish')).toContainText('Minä menen kauppaan.');
+  await page.getByRole('button', { name: 'Mä. Explore this word.' }).click();
+  await expect(page.getByRole('heading', { name: 'Standard written form' })).toBeVisible();
+  await expect(page.locator('.spoken-word')).toContainText('minä');
+  await expect(page.locator('.spoken-word')).toContainText('in standard Finnish');
+  await page.getByRole('button', { name: 'meen. Explore this word.' }).click();
+  await expect(page.locator('.spoken-word')).toContainText('menen');
+  await page.getByRole('button', { name: 'Intermediate level, B1-B2' }).click();
+  await expect(page.locator('.spoken-block')).toContainText('In meen, the middle n disappears');
+});
+
 test('error sentences show the marked word and its rationale', async ({ page }) => {
   await chooseSentence(page, 'shop-error');
   const errorWord = page.getByRole('button', { name: 'kaupassa., contains an error. Explore this word.' });

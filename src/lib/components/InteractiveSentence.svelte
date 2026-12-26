@@ -108,7 +108,12 @@
             </div>
           {/if}
         </div>
-        <p class="full-sentence">{sentence.english}</p>
+        <div class="sentence-meaning">
+          <p class="full-sentence">{sentence.english}</p>
+          {#if sentence.standardFinnish}
+            <p class="standard-finnish"><span>Standard Finnish</span><span lang="fi">{sentence.standardFinnish}</span></p>
+          {/if}
+        </div>
         {#if selected === null}
           <p class="key-hint"><span class="key" aria-hidden="true">Tab</span> Move between words <span class="dot">·</span> <span class="key" aria-hidden="true">Enter</span> Select</p>
         {:else if related.length}
@@ -172,7 +177,11 @@
   .gloss-eyebrow { width: 100%; color: var(--ink-faint); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
   .quick-gloss strong { font-size: 0.9rem; font-weight: 600; line-height: 1.45; }
   .gloss-term { font-size: 0.8rem; }
+  .sentence-meaning { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
   .full-sentence { margin: 0.2rem 0 0; color: var(--ink-muted); font-family: var(--font-display); font-size: 1.08rem; font-style: italic; text-align: center; }
+  .standard-finnish { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.45rem; margin: 0; color: var(--teal-dark); font-size: 0.8rem; text-align: center; }
+  .standard-finnish > span:first-child { color: var(--ink-faint); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .standard-finnish > span:last-child { font-family: var(--font-display); font-size: 0.95rem; }
   .key-hint, .highlight-key { display: flex; align-items: center; gap: 0.35rem; margin: 0.65rem 0 0; color: var(--ink-faint); font-size: 0.7rem; }
   .key { padding: 0.12rem 0.27rem; border: 1px solid var(--line); border-radius: 0.25rem; background: var(--paper); font-family: var(--font-body); font-size: 0.66rem; }
   .dot { margin: 0 0.2rem; }

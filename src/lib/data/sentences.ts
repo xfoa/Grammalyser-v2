@@ -188,6 +188,56 @@ export const sentences: Sentence[] = [
     examples: [ex('Me olemme väsyneitä.', 'We are tired.', 'With a plural subject, use väsyneitä.', 'intermediate')]
   },
   {
+    id: 'spoken-shopping',
+    finnish: 'Mä meen kauppaan.',
+    english: 'I am going to the shop.',
+    standardFinnish: 'Minä menen kauppaan.',
+    features: ['spoken'],
+    words: [
+      {
+        surface: 'Mä', gloss: 'I (spoken Finnish)', lemma: 'minä',
+        form: [
+          n('Mä means I in everyday spoken Finnish. Standard written Finnish uses minä.'),
+          n('Mä is the common spoken first-person pronoun. It is appropriate in relaxed speech and informal writing.', 'intermediate', 'advanced')
+        ],
+        spoken: {
+          form: 'minä',
+          notes: [
+            n('Minä is the standard written form of mä.'),
+            n('Both forms mean I. Mä is not slang or a grammatical error.', 'intermediate', 'advanced')
+          ]
+        }
+      },
+      {
+        surface: 'meen', gloss: 'I go / I am going (spoken Finnish)', lemma: 'mennä',
+        form: [
+          n('Meen is the everyday spoken form of menen. The double ee marks a long vowel.'),
+          n('Menen and meen are first-person singular present tense. Context can give either form a future meaning.', 'intermediate', 'advanced')
+        ],
+        relations: [{ target: 2, direction: 'governs', explanation: n('Meen points to kauppaan: movement toward a place uses the “into” form.') }],
+        spoken: {
+          form: 'menen',
+          notes: [
+            n('Menen is the standard written form of meen.'),
+            n('In meen, the middle n disappears and the vowel becomes long: menen → meen.', 'intermediate', 'advanced')
+          ]
+        }
+      },
+      {
+        surface: 'kauppaan.', gloss: 'to the shop', lemma: 'kauppa', grammar: 'illative',
+        form: [
+          n('Kauppaan means into or to the shop. It stays the same in spoken and standard Finnish here.'),
+          n('The illative ending marks movement toward or into a place.', 'intermediate', 'advanced')
+        ],
+        relations: [{ target: 1, direction: 'depends', explanation: n('Kauppaan completes meen by naming the destination of the movement.') }]
+      }
+    ],
+    examples: [
+      ex('Mä meen kouluun.', 'I am going to school.', 'Meen works with other destinations, such as kouluun.'),
+      ex('Minä menen kauppaan.', 'I am going to the shop.', 'This is the same sentence in standard written Finnish.')
+    ]
+  },
+  {
     id: 'shop-error',
     finnish: 'Minä menen kaupassa.',
     english: 'Intended: I am going to the shop.',

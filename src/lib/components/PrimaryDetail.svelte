@@ -49,9 +49,9 @@
       <section class="detail-block spoken-block">
         <h4>
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3V5L6 8H3Zm10-1c1 1 1 5 0 6m2-8c3 3 3 7 0 10" /></svg>
-          Spoken form
+          {sentence.standardFinnish ? 'Standard written form' : 'Spoken form'}
         </h4>
-        <div class="spoken-word"><span lang="fi">{word.spoken.form}</span><small>instead of <span lang="fi">{word.surface}</span></small></div>
+        <div class="spoken-word"><span lang="fi">{word.spoken.form}</span><small>{sentence.standardFinnish ? 'in standard Finnish' : `instead of ${word.surface}`}</small></div>
         {#each spokenNotes as note (note.text)}<p>{note.text}</p>{/each}
       </section>
     {/if}

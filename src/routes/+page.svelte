@@ -48,7 +48,7 @@
   <footer class="site-footer">
     <span>A quieter way to learn Finnish.</span>
     <span class="footer-local"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 2.5 4v4c0 3.2 2.2 5.5 5.5 6.8 3.3-1.3 5.5-3.6 5.5-6.8V4L8 1.5Z" /></svg> Local by design. No data leaves your browser.</span>
-    <span class="edition">The curated collection <span>01 / 11</span></span>
+    <span class="edition">The curated collection <span>01 / 12</span></span>
   </footer>
 </div>
 

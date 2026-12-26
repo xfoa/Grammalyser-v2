@@ -52,6 +52,7 @@ export type Sentence = {
   id: string;
   finnish: string;
   english: string;
+  standardFinnish?: string;
   features: Feature[];
   words: Word[];
   idiom?: Idiom;

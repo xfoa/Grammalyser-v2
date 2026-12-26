@@ -6,8 +6,8 @@ import { levelRank, notesAt, visibleAt, type Level } from '#lib/types.ts';
 const levels: Level[] = ['beginner', 'intermediate', 'advanced'];
 
 describe('curated sentence collection', () => {
-  it('contains eleven unique sentences with matching text and annotations', () => {
-    expect(sentences).toHaveLength(11);
+  it('contains twelve unique sentences with matching text and annotations', () => {
+    expect(sentences).toHaveLength(12);
     expect(new Set(sentences.map((sentence) => sentence.id)).size).toBe(sentences.length);
     for (const sentence of sentences) {
       expect(sentence.words.map((word) => word.surface).join(' ')).toBe(sentence.finnish);
@@ -19,7 +19,7 @@ describe('curated sentence collection', () => {
     const count = (feature: string) => sentences.filter((sentence) => sentence.features.includes(feature as never)).length;
     expect(count('case')).toBe(3);
     expect(count('idiom')).toBe(2);
-    expect(count('spoken')).toBe(2);
+    expect(count('spoken')).toBe(3);
     expect(count('error')).toBe(2);
     expect(count('beginner')).toBe(2);
   });
