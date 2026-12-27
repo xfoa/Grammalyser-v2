@@ -1,0 +1,44 @@
+{
+  "version": "fi-spike-fixtures-0.2.0",
+  "reviewPolicy": {
+    "curated": "Product expectations inherited from the curated mockup. These are not independent linguistic gold.",
+    "freeForm": "Product behavior and tokenization expectations. Linguistic accuracy comes from fi-reviewed.json or the official UD test corpus.",
+    "corrections": "All evaluated results must abstain because same-parser reparsing is not independent evidence."
+  },
+  "curated": [
+    {"id": "two-cats", "text": "Minulla on kaksi kissaa.", "lemmas": ["minä", "olla", "kaksi", "kissa", "."], "correction": null},
+    {"id": "to-helsinki", "text": "Menen Helsinkiin huomenna.", "lemmas": ["mennä", "Helsinki", "huomenna", "."], "correction": null},
+    {"id": "waiting-for-you", "text": "Odotan sinua.", "lemmas": ["odottaa", "sinä", "."], "correction": null},
+    {"id": "find-out", "text": "Otan selvää asiasta.", "lemmas": ["ottaa", "selvä", "asia", "."], "correction": null},
+    {"id": "in-a-hurry", "text": "Minulla on kiire.", "lemmas": ["minä", "olla", "kiire", "."], "correction": null},
+    {"id": "coming-soon", "text": "Minä tulen pian.", "lemmas": ["minä", "tulla", "pian", "."], "correction": null},
+    {"id": "tired", "text": "Minä olen väsynyt.", "lemmas": ["minä", "olla", "väsynyt", "."], "correction": null},
+    {"id": "spoken-shopping", "text": "Mä meen kauppaan.", "lemmas": ["minä", "mennä", "kauppa", "."], "standard": "Minä menen kauppaan.", "correction": null},
+    {"id": "shop-error", "text": "Minä menen kaupassa.", "lemmas": ["minä", "mennä", "kauppa", "."], "correction": null},
+    {"id": "agreement-error", "text": "Hän menevät kouluun.", "lemmas": ["hän", "mennä", "koulu", "."], "correction": null},
+    {"id": "cat-sleeps", "text": "Kissa nukkuu.", "lemmas": ["kissa", "nukkua", "."], "correction": null},
+    {"id": "dont-understand", "text": "Minä en ymmärrä.", "lemmas": ["minä", "ei", "ymmärtää", "."], "correction": null}
+  ],
+  "freeForm": [
+    {"id": "relative-clause", "text": "Minä luen kirjan, jonka ostin eilen.", "expectedTokens": ["Minä", "luen", "kirjan", ",", "jonka", "ostin", "eilen", "."], "category": "ambiguity"},
+    {"id": "ambiguous-book", "text": "Tämä on hyvä kirja.", "expectedTokens": ["Tämä", "on", "hyvä", "kirja", "."], "category": "ambiguity"},
+    {"id": "colloquial-coordination", "text": "Mä meen kauppaan, mutta en osta mitään.", "standard": "Minä menen kauppaan, mutta en osta mitään.", "expectedCorrectionCount": 0, "category": "colloquial"},
+    {"id": "unsupported-content", "text": "xyzzy qqq.", "expectedUnavailableGlosses": true, "expectedCorrectionCount": 0, "category": "unsupported"},
+    {"id": "punctuation", "text": "Kissa nukkuu; koira juoksee!", "expectedTokens": ["Kissa", "nukkuu", ";", "koira", "juoksee", "!"], "expectedCorrectionCount": 0, "category": "punctuation"},
+    {"id": "static-location-control", "text": "Olen kaupassa.", "expectedCorrectionCount": 0, "category": "correction-control"},
+    {"id": "standard-control", "text": "He menevät kouluun.", "expectedTokens": ["He", "menevät", "kouluun", "."], "expectedCorrectionCount": 0, "category": "agreement"},
+    {"id": "shop-lemma-location", "text": "Kaupassa on hiljaista.", "expectedTokens": ["Kaupassa", "on", "hiljaista", "."], "expectedCorrectionCount": 0, "category": "lemma-regression"},
+    {"id": "shop-lemma-static", "text": "Olen kaupassa.", "expectedTokens": ["Olen", "kaupassa", "."], "expectedCorrectionCount": 0, "category": "lemma-regression"},
+    {"id": "shop-lemma-destination", "text": "Minä menen kauppaan.", "expectedTokens": ["Minä", "menen", "kauppaan", "."], "expectedCorrectionCount": 0, "category": "lemma-regression"},
+    {"id": "government-control", "text": "Odotan bussia.", "expectedTokens": ["Odotan", "bussia", "."], "expectedCorrectionCount": 0, "category": "government"},
+    {"id": "plural-negation", "text": "Emme ymmärrä sinua.", "expectedTokens": ["Emme", "ymmärrä", "sinua", "."], "expectedCorrectionCount": 0, "category": "negation"},
+    {"id": "past-idiom", "text": "Hän otti selvää asiasta.", "expectedTokens": ["Hän", "otti", "selvää", "asiasta", "."], "expectedCorrectionCount": 0, "category": "idiom"},
+    {"id": "malformed-agreement", "text": "Minä menee kauppaan.", "expectedCorrectionCount": 0, "category": "malformed"},
+    {"id": "unicode-normalization", "text": "MÄ MEEN HÄMEENLINNAAN!", "standard": "MINÄ MENEN HÄMEENLINNAAN!", "expectedTokens": ["MÄ", "MEEN", "HÄMEENLINNAAN", "!"], "expectedCorrectionCount": 0, "category": "unicode"},
+    {"id": "compound", "text": "Koirankoppi on pihalla.", "expectedTokens": ["Koirankoppi", "on", "pihalla", "."], "expectedCorrectionCount": 0, "category": "standard"},
+    {"id": "question", "text": "Onko sinulla aikaa?", "expectedTokens": ["Onko", "sinulla", "aikaa", "?"], "expectedCorrectionCount": 0, "category": "punctuation"},
+    {"id": "numeric", "text": "Minulla on 2 kissaa.", "expectedTokens": ["Minulla", "on", "2", "kissaa", "."], "expectedCorrectionCount": 0, "category": "numeric"},
+    {"id": "unsupported-language-content", "text": "This is English.", "expectedUnavailableGlosses": true, "expectedCorrectionCount": 0, "category": "unsupported"},
+    {"id": "ambiguous-negation", "text": "En ota selvää.", "expectedTokens": ["En", "ota", "selvää", "."], "expectedCorrectionCount": 0, "category": "negation-idiom"}
+  ]
+}

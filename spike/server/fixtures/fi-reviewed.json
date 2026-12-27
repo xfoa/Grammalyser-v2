@@ -1,0 +1,132 @@
+{
+  "version": "fi-reviewed-0.1.0",
+  "status": "small diagnostic suite; single-pass manual annotation by the evaluation agent; not independently peer reviewed",
+  "language": "fi",
+  "license": "Repository license unresolved. Do not redistribute as licensed gold data until the repository owner selects a license.",
+  "annotation": "Expected surface tokens, lemmas, UPOS, universal features, heads, and base UD relations follow the linguistic judgment recorded here. One-based heads use zero for root. Fields omitted from tokens are not asserted. Product expectations are separate in fi.json.",
+  "cases": [
+    {
+      "id": "shop-error",
+      "text": "Minä menen kaupassa.",
+      "category": "malformed-government",
+      "interpretation": "Intended movement to a shop. The inessive destination is malformed, but kaupassa still has lemma kauppa and inessive singular morphology.",
+      "tokens": [
+        {"form": "Minä", "lemma": "minä", "upos": "PRON", "feats": {"Case": "Nom", "Number": "Sing", "Person": "1"}, "head": 2, "deprel": "nsubj"},
+        {"form": "menen", "lemma": "mennä", "upos": "VERB", "feats": {"Mood": "Ind", "Number": "Sing", "Person": "1", "Tense": "Pres", "VerbForm": "Fin", "Voice": "Act"}, "head": 0, "deprel": "root"},
+        {"form": "kaupassa", "lemma": "kauppa", "upos": "NOUN", "feats": {"Case": "Ine", "Number": "Sing"}, "head": 2, "deprel": "obl"},
+        {"form": ".", "lemma": ".", "upos": "PUNCT", "feats": {}, "head": 2, "deprel": "punct"}
+      ]
+    },
+    {
+      "id": "shop-static-location",
+      "text": "Olen kaupassa.",
+      "category": "static-location",
+      "interpretation": "A first-person location clause. It is grammatical and receives no correction.",
+      "tokens": [
+        {"form": "Olen", "lemma": "olla", "upos": "VERB", "feats": {"Mood": "Ind", "Number": "Sing", "Person": "1", "Tense": "Pres", "VerbForm": "Fin", "Voice": "Act"}, "head": 0, "deprel": "root"},
+        {"form": "kaupassa", "lemma": "kauppa", "upos": "NOUN", "feats": {"Case": "Ine", "Number": "Sing"}, "head": 1, "deprel": "obl"},
+        {"form": ".", "lemma": ".", "upos": "PUNCT", "feats": {}, "head": 1, "deprel": "punct"}
+      ]
+    },
+    {
+      "id": "shop-subject-location",
+      "text": "Kaupassa on hiljaista.",
+      "category": "existential-location",
+      "interpretation": "An existential clause with a static shop location.",
+      "tokens": [
+        {"form": "Kaupassa", "lemma": "kauppa", "upos": "NOUN", "feats": {"Case": "Ine", "Number": "Sing"}, "head": 2, "deprel": "obl"},
+        {"form": "on", "lemma": "olla", "upos": "VERB", "feats": {"Mood": "Ind", "Number": "Sing", "Person": "3", "Tense": "Pres", "VerbForm": "Fin", "Voice": "Act"}, "head": 0, "deprel": "root"},
+        {"form": "hiljaista", "lemma": "hiljainen", "upos": "ADJ", "feats": {"Case": "Par", "Degree": "Pos", "Number": "Sing"}, "head": 2, "deprel": "nsubj"},
+        {"form": ".", "lemma": ".", "upos": "PUNCT", "feats": {}, "head": 2, "deprel": "punct"}
+      ]
+    },
+    {
+      "id": "agreement-error",
+      "text": "Hän menevät kouluun.",
+      "category": "malformed-agreement",
+      "interpretation": "A singular pronoun with an erroneous plural verb. The surface verb still has third-person plural morphology.",
+      "tokens": [
+        {"form": "Hän", "lemma": "hän", "upos": "PRON", "feats": {"Case": "Nom", "Number": "Sing", "Person": "3"}, "head": 2, "deprel": "nsubj"},
+        {"form": "menevät", "lemma": "mennä", "upos": "VERB", "feats": {"Mood": "Ind", "Number": "Plur", "Person": "3", "Tense": "Pres", "VerbForm": "Fin", "Voice": "Act"}, "head": 0, "deprel": "root"},
+        {"form": "kouluun", "lemma": "koulu", "upos": "NOUN", "feats": {"Case": "Ill", "Number": "Sing"}, "head": 2, "deprel": "obl"},
+        {"form": ".", "lemma": ".", "upos": "PUNCT", "feats": {}, "head": 2, "deprel": "punct"}
+      ]
+    },
+    {
+      "id": "agreement-control",
+      "text": "He menevät kouluun.",
+      "category": "agreement-control",
+      "interpretation": "A grammatical plural control for the malformed agreement case.",
+      "tokens": [
+        {"form": "He", "lemma": "he", "upos": "PRON", "feats": {"Case": "Nom", "Number": "Plur", "Person": "3"}, "head": 2, "deprel": "nsubj"},
+        {"form": "menevät", "lemma": "mennä", "upos": "VERB", "feats": {"Mood": "Ind", "Number": "Plur", "Person": "3", "Tense": "Pres", "VerbForm": "Fin", "Voice": "Act"}, "head": 0, "deprel": "root"},
+        {"form": "kouluun", "lemma": "koulu", "upos": "NOUN", "feats": {"Case": "Ill", "Number": "Sing"}, "head": 2, "deprel": "obl"},
+        {"form": ".", "lemma": ".", "upos": "PUNCT", "feats": {}, "head": 2, "deprel": "punct"}
+      ]
+    },
+    {
+      "id": "plural-negation",
+      "text": "Emme ymmärrä sinua.",
+      "category": "negation-connegative",
+      "interpretation": "First-person plural negation with a connegative main verb and partitive object.",
+      "tokens": [
+        {"form": "Emme", "lemma": "ei", "upos": "AUX", "feats": {"Number": "Plur", "Person": "1", "VerbForm": "Fin", "Voice": "Act"}, "head": 2, "deprel": "aux"},
+        {"form": "ymmärrä", "lemma": "ymmärtää", "upos": "VERB", "feats": {"Connegative": "Yes", "Mood": "Ind", "Tense": "Pres", "VerbForm": "Fin", "Voice": "Act"}, "head": 0, "deprel": "root"},
+        {"form": "sinua", "lemma": "sinä", "upos": "PRON", "feats": {"Case": "Par", "Number": "Sing", "Person": "2"}, "head": 2, "deprel": "obj"},
+        {"form": ".", "lemma": ".", "upos": "PUNCT", "feats": {}, "head": 2, "deprel": "punct"}
+      ]
+    },
+    {
+      "id": "government",
+      "text": "Odotan bussia.",
+      "category": "partitive-government",
+      "interpretation": "The verb odottaa selects a partitive object.",
+      "tokens": [
+        {"form": "Odotan", "lemma": "odottaa", "upos": "VERB", "feats": {"Mood": "Ind", "Number": "Sing", "Person": "1", "Tense": "Pres", "VerbForm": "Fin", "Voice": "Act"}, "head": 0, "deprel": "root"},
+        {"form": "bussia", "lemma": "bussi", "upos": "NOUN", "feats": {"Case": "Par", "Number": "Sing"}, "head": 1, "deprel": "obj"},
+        {"form": ".", "lemma": ".", "upos": "PUNCT", "feats": {}, "head": 1, "deprel": "punct"}
+      ]
+    },
+    {
+      "id": "relative-ambiguity",
+      "text": "Minä luen kirjan, jonka ostin eilen.",
+      "category": "relative-clause-ambiguity",
+      "interpretation": "The relative pronoun jonka can be genitive or accusative in form. In this sentence it is the total object of ostin.",
+      "tokens": [
+        {"form": "Minä", "lemma": "minä", "upos": "PRON", "feats": {"Case": "Nom", "Number": "Sing", "Person": "1"}, "head": 2, "deprel": "nsubj"},
+        {"form": "luen", "lemma": "lukea", "upos": "VERB", "feats": {"Mood": "Ind", "Number": "Sing", "Person": "1", "Tense": "Pres", "VerbForm": "Fin", "Voice": "Act"}, "head": 0, "deprel": "root"},
+        {"form": "kirjan", "lemma": "kirja", "upos": "NOUN", "feats": {"Case": "Acc", "Number": "Sing"}, "head": 2, "deprel": "obj"},
+        {"form": ",", "lemma": ",", "upos": "PUNCT", "feats": {}, "head": 6, "deprel": "punct"},
+        {"form": "jonka", "lemma": "joka", "upos": "PRON", "feats": {"Case": "Acc", "Number": "Sing", "PronType": "Rel"}, "head": 6, "deprel": "obj"},
+        {"form": "ostin", "lemma": "ostaa", "upos": "VERB", "feats": {"Mood": "Ind", "Number": "Sing", "Person": "1", "Tense": "Past", "VerbForm": "Fin", "Voice": "Act"}, "head": 3, "deprel": "acl:relcl"},
+        {"form": "eilen", "lemma": "eilen", "upos": "ADV", "feats": {}, "head": 6, "deprel": "advmod"},
+        {"form": ".", "lemma": ".", "upos": "PUNCT", "feats": {}, "head": 2, "deprel": "punct"}
+      ]
+    },
+    {
+      "id": "compound",
+      "text": "Koirankoppi on pihalla.",
+      "category": "compound-location",
+      "interpretation": "A compound nominative subject and an adessive static location.",
+      "tokens": [
+        {"form": "Koirankoppi", "lemma": "koirankoppi", "upos": "NOUN", "feats": {"Case": "Nom", "Number": "Sing"}, "head": 2, "deprel": "nsubj"},
+        {"form": "on", "lemma": "olla", "upos": "VERB", "feats": {"Mood": "Ind", "Number": "Sing", "Person": "3", "Tense": "Pres", "VerbForm": "Fin", "Voice": "Act"}, "head": 0, "deprel": "root"},
+        {"form": "pihalla", "lemma": "piha", "upos": "NOUN", "feats": {"Case": "Ade", "Number": "Sing"}, "head": 2, "deprel": "obl"},
+        {"form": ".", "lemma": ".", "upos": "PUNCT", "feats": {}, "head": 2, "deprel": "punct"}
+      ]
+    },
+    {
+      "id": "idiom-past",
+      "text": "Hän otti selvää asiasta.",
+      "category": "idiom",
+      "interpretation": "Past tense of ottaa selvää asiasta. The fixed partitive selvää remains unchanged.",
+      "tokens": [
+        {"form": "Hän", "lemma": "hän", "upos": "PRON", "feats": {"Case": "Nom", "Number": "Sing", "Person": "3"}, "head": 2, "deprel": "nsubj"},
+        {"form": "otti", "lemma": "ottaa", "upos": "VERB", "feats": {"Mood": "Ind", "Number": "Sing", "Person": "3", "Tense": "Past", "VerbForm": "Fin", "Voice": "Act"}, "head": 0, "deprel": "root"},
+        {"form": "selvää", "lemma": "selvä", "upos": "ADJ", "feats": {"Case": "Par", "Degree": "Pos", "Number": "Sing"}, "head": 2, "deprel": "xcomp"},
+        {"form": "asiasta", "lemma": "asia", "upos": "NOUN", "feats": {"Case": "Ela", "Number": "Sing"}, "head": 3, "deprel": "nmod"},
+        {"form": ".", "lemma": ".", "upos": "PUNCT", "feats": {}, "head": 2, "deprel": "punct"}
+      ]
+    }
+  ]
+}

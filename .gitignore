@@ -6,4 +6,6 @@ dist
 playwright-report
 test-results
 temp
+__pycache__
+*.pyc
 .DS_Store
